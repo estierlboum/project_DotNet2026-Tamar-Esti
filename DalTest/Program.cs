@@ -29,7 +29,6 @@ internal class Program
 
             if (choice != -1)
             {
-                int choice1 = 0;
                 switch (choice)
                 {
 
@@ -38,13 +37,15 @@ internal class Program
                         flag = false;
                         break;
                     case 1:
-                        choice1 = PrintSubMenu("Products");
+                        SubMenu("Products", s_dal.Product, AskProduct);
                         break;
+
                     case 2:
-                        choice1 = PrintSubMenu("Customers");
+                        SubMenu("Customers", s_dal.Customer, AskCustomer);
                         break;
+
                     case 3:
-                        choice1 = PrintSubMenu("Sales");
+                        SubMenu("Sales", s_dal.Sale, AskSale);
                         break;
                     default:
                         Console.WriteLine("Invalid choice");
@@ -55,7 +56,7 @@ internal class Program
         }
 
     }
-    public static int PrintMainMenu()
+    private static int PrintMainMenu()
     {
         Console.WriteLine("0. Exit");
         Console.WriteLine("1. Products");
@@ -74,7 +75,7 @@ internal class Program
             return -1;
         }
     }
-    public static int PrintSubMenu(string item)
+    private static int PrintSubMenu(string item)
     {
         Console.WriteLine(item);
         Console.WriteLine("0. Back");
@@ -83,8 +84,10 @@ internal class Program
         Console.WriteLine("3. ReadAll");
         Console.WriteLine("4. Update");
         Console.WriteLine("5. Delete");
+
         string? input = Console.ReadLine();
         bool success = int.TryParse(input, out int choice);
+
         if (success)
         {
             return choice;
@@ -94,6 +97,49 @@ internal class Program
             Console.WriteLine("Invalid input");
             return -1;
         }
+    }
+
+    private static void SubMenu<T>(string item,ICrud<T> icrud,AskFunc<T> askFunc)
+    {
+        bool flag = true;
+        while (flag)
+        {
+            int choice = PrintSubMenu(item);
+            if (choice == 0)
+            {
+                flag = false;
+            }
+            else if (choice == -1)
+            {
+                continue;
+            }
+            else if (choice == 1)
+            {
+                Create(askFunc, icrud);
+            }
+            else if (choice==2)
+            {
+                Read(icrud);
+            }
+            else if (choice==3)
+            {
+                ReadAll(icrud);
+            }
+            else if (choice == 4)
+            {
+                Update(askFunc, icrud);
+            }
+            else if (choice==5)
+            {
+                Delete(icrud);
+            }
+            else
+            {
+                Console.WriteLine("Invalid choice");
+            }
+        }
+       
+        
     }
     private static void Create<T>(AskFunc<T> askFunc, ICrud<T> icrud)
     {
@@ -124,6 +170,68 @@ internal class Program
         }
 
     }
+    private static void Read<T>(ICrud<T> icrud)
+    {
+        Console.WriteLine("Enter ID:");
+        string? input = Console.ReadLine();
+        if (!int.TryParse(input, out int id))
+        {
+            Console.WriteLine("Invalid ID");
+            return;
+        }
+        try
+        {
+            T? item = icrud.Read(id);
+            if (item == null)
+                Console.WriteLine("Item not found");
+            else
+                Console.WriteLine(item);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+    private static void Update<T>(AskFunc<T> askFunc, ICrud<T> icrud)
+    {
+        Console.WriteLine("Enter ID:");
+        string? input = Console.ReadLine();
+        if (!int.TryParse(input, out int id))
+        {
+            Console.WriteLine("Invalid ID");
+            return;
+        }
+        try
+        {
+            T item = askFunc(id);
+            icrud.Update(item);
+            Console.WriteLine("Item updated successfully");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+    private static void Delete<T>(ICrud<T> icrud)
+    {
+        Console.WriteLine("Enter ID:");
+        string? input = Console.ReadLine();
+        if (!int.TryParse(input, out int id))
+        {
+            Console.WriteLine("Invalid ID");
+            return;
+        }
+        try
+        {
+            icrud.Delete(id);
+            Console.WriteLine("Item deleted successfully");
+
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
     private static Product AskProduct(int code = 0)
     {
         Console.WriteLine("Enter product name:");
@@ -138,6 +246,7 @@ internal class Program
         Console.WriteLine("Enter price:");
         if (!double.TryParse(Console.ReadLine(), out double price))
         {
+
             throw new Exception("Invalid price");
         }
 

@@ -4,7 +4,7 @@ using DO;
 using DalApi;
 public static class Initialization
 {
-    private static IDal s_dal;
+    private static IDal s_dal=null!;
 
     private static void createProducts()
     {
