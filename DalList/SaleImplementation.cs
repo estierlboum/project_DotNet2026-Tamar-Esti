@@ -24,20 +24,14 @@ namespace Dal
 
         public Sale? Read(int id)
         {
-            foreach (Sale sale in DataSource.Sales)
-            {
-                if (sale.Id == id)
-                {
-                    return sale;
-                }
-
-            }
-            return null;
+            return DataSource.Sales.FirstOrDefault(s => s.Id == id);
         }
 
-        public List<Sale> ReadAll()
+        public List<Sale?> ReadAll(Func<Sale, bool>? filter = null)
         {
-            return new List<Sale>(DataSource.Sales);
+            return filter == null
+                ? DataSource.Sales.Select(s => (Sale?)s).ToList()
+                : DataSource.Sales.Where(filter).Select(s => (Sale?)s).ToList();
         }
 
         public void Update(Sale item)
@@ -52,7 +46,12 @@ namespace Dal
             DataSource.Sales.Remove(oldSale);
             DataSource.Sales.Add(item);
         }
+        public Sale? Read(Func<Sale, bool> filter)
+        {
+            return DataSource.Sales.FirstOrDefault(filter);
+        }
     }
+
 }
 
 

@@ -29,20 +29,14 @@ namespace Dal
 
         public Customer? Read(int id)
         {
-            foreach (Customer customer in DataSource.Customers)
-            {
-                if (customer.Id == id)
-                {
-                    return customer;
-                }
-
-            }
-            return null;
+            return DataSource.Customers.FirstOrDefault(c => c.Id == id);
         }
 
-        public List<Customer> ReadAll()
+        public List<Customer?> ReadAll(Func<Customer, bool>? filter = null)
         {
-            return new List<Customer>(DataSource.Customers);
+            return filter == null
+                ? DataSource.Customers.Select(c => (Customer?)c).ToList()
+                : DataSource.Customers.Where(filter).Select(c => (Customer?)c).ToList();
         }
 
         public void Update(Customer item)
@@ -57,5 +51,10 @@ namespace Dal
             DataSource.Customers.Remove(oldCustomer);
             DataSource.Customers.Add(item);
         }
+        public Customer? Read(Func<Customer, bool> filter)
+        {
+            return DataSource.Customers.FirstOrDefault(filter);
+        }
     }
+
 }

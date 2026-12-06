@@ -2,6 +2,7 @@
 using DO;
 
 namespace DalTest;
+
 public delegate T AskFunc<T>(int code = 0);
 
 internal class Program
@@ -98,8 +99,7 @@ internal class Program
             return -1;
         }
     }
-
-    private static void SubMenu<T>(string item,ICrud<T> icrud,AskFunc<T> askFunc)
+    private static void SubMenu<T>(string item, ICrud<T> icrud, AskFunc<T> askFunc)
     {
         bool flag = true;
         while (flag)
@@ -117,11 +117,11 @@ internal class Program
             {
                 Create(askFunc, icrud);
             }
-            else if (choice==2)
+            else if (choice == 2)
             {
                 Read(icrud);
             }
-            else if (choice==3)
+            else if (choice == 3)
             {
                 ReadAll(icrud);
             }
@@ -129,7 +129,7 @@ internal class Program
             {
                 Update(askFunc, icrud);
             }
-            else if (choice==5)
+            else if (choice == 5)
             {
                 Delete(icrud);
             }
@@ -138,8 +138,8 @@ internal class Program
                 Console.WriteLine("Invalid choice");
             }
         }
-       
-        
+
+
     }
     private static void Create<T>(AskFunc<T> askFunc, ICrud<T> icrud)
     {
@@ -158,8 +158,8 @@ internal class Program
     {
         try
         {
-            List<T> list = icrud.ReadAll();
-            foreach (T item in list)
+            List<T?> list = icrud.ReadAll();
+            foreach (T? item in list)
             {
                 Console.WriteLine(item);
             }
