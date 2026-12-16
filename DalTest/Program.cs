@@ -1,7 +1,8 @@
 ﻿using DalApi;
 using DO;
-
 namespace DalTest;
+using System.Reflection;
+using Tools;
 
 public delegate T AskFunc<T>(int code = 0);
 
@@ -18,6 +19,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex);
+            LogManager.WriteToLog(
+            MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+            MethodBase.GetCurrentMethod()!.Name,
+            ex.ToString());
         }
 
     }
@@ -48,6 +53,11 @@ internal class Program
                     case 3:
                         SubMenu("Sales", s_dal.Sale, AskSale);
                         break;
+                    case 4:
+                        LogManager.CleanLog();
+                        Console.WriteLine("Log cleaned successfully");
+                        break;
+
                     default:
                         Console.WriteLine("Invalid choice");
                         break;
@@ -63,6 +73,8 @@ internal class Program
         Console.WriteLine("1. Products");
         Console.WriteLine("2. Customers");
         Console.WriteLine("3. Sales");
+        Console.WriteLine("4. Clean Log");
+
 
         string? input = Console.ReadLine();
         bool success = int.TryParse(input, out int choice);
@@ -152,6 +164,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            LogManager.WriteToLog(
+            MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+            MethodBase.GetCurrentMethod()!.Name,
+            ex.Message);
         }
     }
     private static void ReadAll<T>(ICrud<T> icrud)
@@ -167,6 +183,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            LogManager.WriteToLog(
+            MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+            MethodBase.GetCurrentMethod()!.Name,
+            ex.Message);
         }
 
     }
@@ -190,6 +210,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            LogManager.WriteToLog(
+    MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+    MethodBase.GetCurrentMethod()!.Name,
+    ex.Message);
         }
     }
     private static void Update<T>(AskFunc<T> askFunc, ICrud<T> icrud)
@@ -210,6 +234,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            LogManager.WriteToLog(
+    MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+    MethodBase.GetCurrentMethod()!.Name,
+    ex.Message);
         }
     }
     private static void Delete<T>(ICrud<T> icrud)
@@ -230,6 +258,10 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            LogManager.WriteToLog(
+    MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!,
+    MethodBase.GetCurrentMethod()!.Name,
+    ex.Message);
         }
     }
     private static Product AskProduct(int code = 0)
