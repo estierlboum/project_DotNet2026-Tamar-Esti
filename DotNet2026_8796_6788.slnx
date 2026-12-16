@@ -2,4 +2,5 @@
   <Project Path="DalFacade/DalFacade.csproj" />
   <Project Path="DalList/DalList.csproj" />
   <Project Path="DalTest/DalTest.csproj" />
+  <Project Path="Tools/Tools.csproj" Id="90c18469-f821-44c6-b89c-118ee5e85f19" />
 </Solution>
